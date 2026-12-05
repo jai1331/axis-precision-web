@@ -5,6 +5,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { SearchableSelect } from '@/components/ui/searchable-select';
 import {
   Select,
   SelectContent,
@@ -881,22 +882,21 @@ export default function AnalyticsTab({ productionData = [], loading: externalLoa
           {/* Additional Filters Row */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">
             {/* Internal Job Order Filter */}
-            <Select
+            <SearchableSelect
               value={tempFilters.internalJobOrder}
               onValueChange={(value) => handleTempFilterChange('internalJobOrder', value)}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="All Job Orders" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Job Orders</SelectItem>
-                {filterOptions.jobOrders.map((jobOrder) => (
-                  <SelectItem key={jobOrder} value={jobOrder}>
-                    {jobOrder}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              options={[
+                { value: 'all', label: 'All Job Orders' },
+                ...filterOptions.jobOrders.map((jobOrder) => ({
+                  value: jobOrder,
+                  label: jobOrder,
+                })),
+              ]}
+              placeholder="All Job Orders"
+              searchPlaceholder="Search job orders..."
+              emptyMessage="No job orders found."
+              className="h-10"
+            />
 
             {/* OPN Filter - multi select */}
             <Popover>
@@ -1271,26 +1271,25 @@ export default function AnalyticsTab({ productionData = [], loading: externalLoa
               <span className="text-sm text-muted-foreground whitespace-nowrap">
                 Filter current results:
               </span>
-              <Select
+              <SearchableSelect
                 value={tableJobOrderFilter}
                 onValueChange={(value) => {
                   setTableJobOrderFilter(value);
                   setCurrentPage(1);
                 }}
                 disabled={availableTableJobOrders.length === 0}
-              >
-                <SelectTrigger className="w-[220px]">
-                  <SelectValue placeholder="All Job Orders" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="all">All Job Orders</SelectItem>
-                  {availableTableJobOrders.map((jobOrder) => (
-                    <SelectItem key={jobOrder} value={jobOrder}>
-                      {jobOrder}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+                className="h-10 w-[220px]"
+                placeholder="All Job Orders"
+                searchPlaceholder="Search job orders..."
+                emptyMessage="No job orders found."
+                options={[
+                  { value: 'all', label: 'All Job Orders' },
+                  ...availableTableJobOrders.map((jobOrder) => ({
+                    value: jobOrder,
+                    label: jobOrder,
+                  })),
+                ]}
+              />
             </div>
             <Tabs
               value={recordsView}
